@@ -87,7 +87,9 @@ export function getRecommendedColorPaletteFamily(color: string) {
       if (!isSame) {
         const { h: h3, s: s3, l } = getHsl(palette.hex)
 
-        const newH = deltaH < 0 ? h3 + deltaH : h3 - deltaH
+        const newH = deltaH < 0
+          ? h3 + deltaH
+          : h3 - deltaH
         const newS = s3 * sRatio
 
         hexValue = transformHslToHex({
@@ -122,7 +124,9 @@ function getNearestColorPaletteFamily(color: string, families: ColorPaletteFamil
       }
     })
 
-    const nearestPalette = palettes.reduce((prev, curr) => (prev.delta < curr.delta ? prev : curr))
+    const nearestPalette = palettes.reduce((prev, curr) => (prev.delta < curr.delta
+      ? prev
+      : curr))
 
     return {
       ...family,
@@ -132,7 +136,9 @@ function getNearestColorPaletteFamily(color: string, families: ColorPaletteFamil
   })
 
   const nearestPaletteFamily = familyWithConfig.reduce((prev, curr) =>
-    prev.nearestPalette.delta < curr.nearestPalette.delta ? prev : curr,
+    prev.nearestPalette.delta < curr.nearestPalette.delta
+      ? prev
+      : curr,
   )
 
   const { l } = getHsl(color)
@@ -146,7 +152,9 @@ function getNearestColorPaletteFamily(color: string, families: ColorPaletteFamil
       const deltaPrev = Math.abs(prevLightness - l)
       const deltaCurr = Math.abs(currLightness - l)
 
-      return deltaPrev < deltaCurr ? prev : curr
+      return deltaPrev < deltaCurr
+        ? prev
+        : curr
     }),
   }
 

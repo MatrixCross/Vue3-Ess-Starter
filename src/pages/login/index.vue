@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive } from 'vue'
-import { definePage } from 'vue-router/experimental'
-import { useNaiveForm, useStore } from '@/hooks'
+import { useNaiveForm } from '@/hooks'
+import { useAppStore, useAuthStore, useThemeStore } from '@/store/modules'
 import { $t } from '@/locales'
 import type { FormRules } from 'naive-ui'
 
@@ -13,9 +13,9 @@ definePage({
   },
 })
 
-const { changeLocale, localeOptions } = useStore('app')
-const { login, loginLoading } = useStore('auth')
-const { toggleThemeScheme, themeScheme } = useStore('theme')
+const appStore = useAppStore()
+const authStore = useAuthStore()
+const themeStore = useThemeStore()
 const { setFormRef, validate } = useNaiveForm()
 
 const model = reactive({
@@ -53,7 +53,7 @@ const rules = computed<FormRules>(() => ({
 async function handleLogin() {
   try {
     await validate()
-    await login(model.username, model.password)
+    await authStore.login(model.username, model.password)
   }
   catch (error) {
     console.error(error)
@@ -61,7 +61,7 @@ async function handleLogin() {
 }
 
 function handleLanguageSelect(key: I18n.LangType) {
-  changeLocale(key)
+  appStore.changeLocale(key)
 }
 </script>
 
@@ -75,16 +75,16 @@ function handleLanguageSelect(key: I18n.LangType) {
         </h1>
         <div class="absolute right-4 top-4 flex-center space-x-4">
           <!-- Theme Toggle -->
-          <n-button circle quaternary @click="toggleThemeScheme()">
+          <n-button circle quaternary @click="themeStore.toggleThemeScheme()">
             <template #icon>
-              <div v-if="themeScheme === 'dark'" class="i-carbon-moon text-xl" />
-              <div v-else-if="themeScheme === 'auto'" class="i-carbon-laptop text-xl" />
+              <div v-if="themeStore.themeScheme === 'dark'" class="i-carbon-moon text-xl" />
+              <div v-else-if="themeStore.themeScheme === 'auto'" class="i-carbon-laptop text-xl" />
               <div v-else class="i-carbon-sun text-xl" />
             </template>
           </n-button>
 
           <!-- Language Select -->
-          <n-dropdown trigger="hover" :options="localeOptions" @select="handleLanguageSelect">
+          <n-dropdown trigger="hover" :options="appStore.localeOptions" @select="handleLanguageSelect">
             <n-button circle quaternary>
               <template #icon>
                 <div class="i-carbon-language text-xl" />
@@ -118,7 +118,7 @@ function handleLanguageSelect(key: I18n.LangType) {
           </n-input>
         </n-form-item>
 
-        <n-button type="primary" block size="large" :loading="loginLoading" @click="handleLogin">
+        <n-button type="primary" block size="large" :loading="authStore.loginLoading" @click="handleLogin">
           {{ $t('page.login.confirm') }}
         </n-button>
       </n-form>

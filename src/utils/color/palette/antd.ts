@@ -35,7 +35,9 @@ export function getAntDPaletteColorByIndex(color: AnyColor, index: ColorIndex): 
 
   const isLight = index < 6
   const hsv = getHsv(color)
-  const i = isLight ? lightColorCount + 1 - index : index - lightColorCount - 1
+  const i = isLight
+    ? lightColorCount + 1 - index
+    : index - lightColorCount - 1
 
   const newHsv: HsvColor = {
     h: getHue(hsv, i, isLight),
@@ -97,10 +99,14 @@ function getHue(hsv: HsvColor, i: number, isLight: boolean) {
   const hsvH = Math.round(hsv.h)
 
   if (hsvH >= 60 && hsvH <= 240) {
-    hue = isLight ? hsvH - hueStep * i : hsvH + hueStep * i
+    hue = isLight
+      ? hsvH - hueStep * i
+      : hsvH + hueStep * i
   }
   else {
-    hue = isLight ? hsvH + hueStep * i : hsvH - hueStep * i
+    hue = isLight
+      ? hsvH + hueStep * i
+      : hsvH - hueStep * i
   }
 
   if (hue < 0) {

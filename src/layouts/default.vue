@@ -1,19 +1,19 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
-import { useStore } from '@/hooks'
+import { useAppStore, useAuthStore, useThemeStore } from '@/store/modules'
 import { $t } from '@/locales'
 
 const route = useRoute()
-const { changeLocale, localeOptions } = useStore('app')
-const { resetStore } = useStore('auth')
-const { toggleThemeScheme, themeScheme } = useStore('theme')
+const appStore = useAppStore()
+const authStore = useAuthStore()
+const themeStore = useThemeStore()
 
 function handleLanguageSelect(key: I18n.LangType) {
-  changeLocale(key)
+  appStore.changeLocale(key)
 }
 
 function handleLogout() {
-  resetStore()
+  authStore.resetStore()
 }
 </script>
 
@@ -32,16 +32,16 @@ function handleLogout() {
 
       <div class="flex-center space-x-2">
         <!-- Theme Toggle -->
-        <n-button circle quaternary class="transition-all duration-300 hover:bg-primary/10" @click="toggleThemeScheme()">
+        <n-button circle quaternary class="transition-all duration-300 hover:bg-primary/10" @click="themeStore.toggleThemeScheme()">
           <template #icon>
-            <div v-if="themeScheme === 'dark'" class="i-carbon-moon text-primary" />
-            <div v-else-if="themeScheme === 'auto'" class="i-carbon-laptop text-primary" />
+            <div v-if="themeStore.themeScheme === 'dark'" class="i-carbon-moon text-primary" />
+            <div v-else-if="themeStore.themeScheme === 'auto'" class="i-carbon-laptop text-primary" />
             <div v-else class="i-carbon-sun text-primary" />
           </template>
         </n-button>
 
         <!-- Language Select -->
-        <n-dropdown trigger="hover" :options="localeOptions" @select="handleLanguageSelect">
+        <n-dropdown trigger="hover" :options="appStore.localeOptions" @select="handleLanguageSelect">
           <n-button circle quaternary class="transition-all duration-300 hover:bg-primary/10">
             <template #icon>
               <div class="i-carbon-language text-primary" />

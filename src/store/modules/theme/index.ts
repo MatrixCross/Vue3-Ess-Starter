@@ -127,7 +127,9 @@ export const useThemeStore = defineStore(SetupStoreId.Theme, () => {
 
     const index = themeSchemes.findIndex(item => item === settings.value.themeScheme)
 
-    const nextIndex = index === themeSchemes.length - 1 ? 0 : index + 1
+    const nextIndex = index === themeSchemes.length - 1
+      ? 0
+      : index + 1
 
     const nextThemeScheme = themeSchemes[nextIndex]
 

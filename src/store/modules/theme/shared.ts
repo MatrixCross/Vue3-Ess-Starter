@@ -164,7 +164,10 @@ export function toggleCssDarkMode(darkMode = false) {
  */
 export function toggleAuxiliaryColorModes(grayscaleMode = false, colorWeakness = false) {
   const htmlElement = document.documentElement
-  htmlElement.style.filter = [grayscaleMode ? 'grayscale(100%)' : '', colorWeakness ? 'invert(80%)' : '']
+  htmlElement.style.filter = [
+    grayscaleMode ? 'grayscale(100%)' : '',
+    colorWeakness ? 'invert(80%)' : '',
+  ]
     .filter(Boolean)
     .join(' ')
 }
@@ -185,11 +188,26 @@ interface NaiveColorAction {
  */
 function getNaiveThemeColors(colors: App.Theme.ThemeColor, recommended = false) {
   const colorActions: NaiveColorAction[] = [
-    { scene: '', handler: color => color },
-    { scene: 'Suppl', handler: color => color },
-    { scene: 'Hover', handler: color => getPaletteColorByNumber(color, 500, recommended) },
-    { scene: 'Pressed', handler: color => getPaletteColorByNumber(color, 700, recommended) },
-    { scene: 'Active', handler: color => addColorAlpha(color, 0.1) },
+    {
+      scene: '',
+      handler: color => color,
+    },
+    {
+      scene: 'Suppl',
+      handler: color => color,
+    },
+    {
+      scene: 'Hover',
+      handler: color => getPaletteColorByNumber(color, 500, recommended),
+    },
+    {
+      scene: 'Pressed',
+      handler: color => getPaletteColorByNumber(color, 700, recommended),
+    },
+    {
+      scene: 'Active',
+      handler: color => addColorAlpha(color, 0.1),
+    },
   ]
 
   const themeColors: NaiveThemeColor = {}
@@ -236,5 +254,7 @@ export function getNaiveTheme(
 
   // If there are overrides, merge them with priority
   // overrides has higher priority than auto-generated theme
-  return overrides ? defu(overrides, theme) : theme
+  return overrides
+    ? defu(overrides, theme)
+    : theme
 }

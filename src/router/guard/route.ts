@@ -25,7 +25,10 @@ export function createRouteGuard(router: Router) {
 
     // the route need login but the user is not logged in, then switch to the login page
     if (!isLogin && to.name !== 'login') {
-      return ({ name: 'login', query: { redirect: to.fullPath } })
+      return ({
+        name: 'login',
+        query: { redirect: to.fullPath },
+      })
     }
 
     if (!to.matched.length) {
