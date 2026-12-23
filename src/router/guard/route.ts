@@ -1,7 +1,5 @@
-import { localStg } from '@/utils/storage'
-import type {
-  Router,
-} from 'vue-router'
+import { getToken } from '@/store/modules/auth/shared'
+import type { Router } from 'vue-router'
 
 /**
  * create route guard
@@ -9,9 +7,13 @@ import type {
  * @param router router instance
  */
 export function createRouteGuard(router: Router) {
-  router.beforeEach(async (to) => {
-    const isLogin = Boolean(localStg.get('token'))
+  router.beforeEach((to) => {
+    const isLogin = Boolean(getToken())
     const needLogin = !to.meta.unAuth
+
+    if (!to.matched.length) {
+      return '/not-found'
+    }
 
     // if it is login route when logged in, then switch to the root page
     if (to.name === 'login' && isLogin) {
@@ -25,14 +27,10 @@ export function createRouteGuard(router: Router) {
 
     // the route need login but the user is not logged in, then switch to the login page
     if (!isLogin && to.name !== 'login') {
-      return ({
+      return {
         name: 'login',
         query: { redirect: to.fullPath },
-      })
-    }
-
-    if (!to.matched.length) {
-      return '/not-found'
+      }
     }
   })
 }

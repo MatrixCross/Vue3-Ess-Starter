@@ -10,6 +10,8 @@ definePage({
   meta: {
     i18nKey: 'route.login',
     title: 'Login',
+    layout: 'blank',
+    unAuth: true,
   },
 })
 
@@ -27,7 +29,7 @@ const rules = computed<FormRules>(() => ({
   username: [
     {
       required: true,
-      message: $t('page.login.form.password.required'),
+      message: $t('page.login.form.username.required'),
       trigger: 'input',
     },
     {
@@ -70,7 +72,7 @@ function handleLanguageSelect(key: I18n.LangType) {
     <div class="max-w-md w-full rounded-xl bg-container p-6 shadow-xl transition-colors duration-300">
       <!-- Header -->
       <div class="mb-6 flex-y-center space-y-2">
-        <h1 class="text-2xl w-full text-center text-primary font-bold">
+        <h1 class="w-full text-center text-2xl text-primary font-bold">
           {{ $t('system.title') }}
         </h1>
         <div class="absolute right-4 top-4 flex-center space-x-4">

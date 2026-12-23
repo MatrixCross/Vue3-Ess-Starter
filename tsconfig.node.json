@@ -8,6 +8,10 @@
 
     /* Bundler mode */
     "moduleResolution": "bundler",
+    "paths": {
+      "@/*": ["./src/*"],
+      "~/*": ["./*"]
+    },
     "types": ["node"],
     "allowImportingTsExtensions": true,
 
@@ -20,5 +24,17 @@
     "erasableSyntaxOnly": true,
     "skipLibCheck": true
   },
-  "include": ["vite.config.ts", "src/types/vite-env.d.ts"]
+  "include": [
+    "vite.config.ts",
+    "uno.config.ts",
+    "eslint.config.ts",
+    "commitlint.config.ts",
+    "build/**/*.ts",
+    "src/const/**/*.ts",
+    "src/theme/vars.ts",
+    "src/types/vite-env.d.ts",
+    "src/types/app.d.ts",
+    "src/types/common.d.ts",
+    "src/types/union-key.d.ts"
+  ]
 }

@@ -74,29 +74,34 @@ export function setupAppVersionNotification() {
     })
   }
 
-  const startUpdateInterval = () => {
+  const stopUpdateInterval = () => {
     if (updateInterval) {
       clearInterval(updateInterval)
+      updateInterval = undefined
     }
+  }
+
+  const startUpdateInterval = () => {
+    stopUpdateInterval()
     updateInterval = setInterval(checkForUpdates, UPDATE_CHECK_INTERVAL)
   }
 
-  // If updates should be checked, set up the visibility change listener and start the update interval
-  if (!isShow && document.visibilityState === 'visible') {
-    // Check for updates when the document is visible
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        checkForUpdates()
-        startUpdateInterval()
-      }
-    })
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      checkForUpdates()
+      startUpdateInterval()
+    }
+    else {
+      stopUpdateInterval()
+    }
+  })
 
-    // Start the update interval
+  if (document.visibilityState === 'visible') {
     startUpdateInterval()
   }
 }
 
-const buildTimeRegex = /<meta name="buildTime" content="(.*)">/
+const buildTimeRegex = /<meta\s+name="buildTime"\s+content="([^"]+)"/
 
 async function getHtmlBuildTime(): Promise<string | null> {
   const baseUrl = import.meta.env.VITE_BASE_URL || '/'

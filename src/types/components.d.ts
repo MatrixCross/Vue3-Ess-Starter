@@ -14,10 +14,6 @@ declare module 'vue' {
   export interface GlobalComponents {
     AppProvider: typeof import('./../components/app-provider.vue')['default']
     ExceptionBase: typeof import('./../components/exception-base.vue')['default']
-    HelloWorld: typeof import('./../components/HelloWorld.vue')['default']
-    ILocalNoFound: typeof import('~icons/local/no-found')['default']
-    ILocalNoPermission: typeof import('~icons/local/no-permission')['default']
-    ILocalServiceError: typeof import('~icons/local/service-error')['default']
     NButton: typeof import('naive-ui')['NButton']
     NCard: typeof import('naive-ui')['NCard']
     NCode: typeof import('naive-ui')['NCode']
@@ -45,10 +41,6 @@ declare module 'vue' {
 declare global {
   const AppProvider: typeof import('./../components/app-provider.vue')['default']
   const ExceptionBase: typeof import('./../components/exception-base.vue')['default']
-  const HelloWorld: typeof import('./../components/HelloWorld.vue')['default']
-  const ILocalNoFound: typeof import('~icons/local/no-found')['default']
-  const ILocalNoPermission: typeof import('~icons/local/no-permission')['default']
-  const ILocalServiceError: typeof import('~icons/local/service-error')['default']
   const NButton: typeof import('naive-ui')['NButton']
   const NCard: typeof import('naive-ui')['NCard']
   const NCode: typeof import('naive-ui')['NCode']

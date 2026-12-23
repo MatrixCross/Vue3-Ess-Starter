@@ -18,6 +18,8 @@ declare module 'vue-router' {
     keepAlive?: boolean | null
     /** Whether the route is do not need authorization */
     unAuth?: boolean | null
+    /** Layout name or false to disable layout */
+    layout?: string | false
     /** if set query parameters, it will be automatically carried when entering the route */
     query?: { key: string, value: string }[] | null
   }

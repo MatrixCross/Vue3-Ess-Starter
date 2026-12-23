@@ -10,29 +10,39 @@ export const request = createAlova({
   requestAdapter: adapterFetch(),
   responded: {
     async onSuccess(response, method) {
+      const meta = method.config.meta as Api.RequestConfig | undefined
+
+      if (!response.ok) {
+        const message = response.statusText || `HTTP Error ${response.status}`
+        if (!meta?.unErrMsg) {
+          window.$message?.error(message)
+        }
+        throw new Error(message)
+      }
+
       const res = (await response.json()) as Api.CommonResponse<unknown>
       if (res.success) {
-        return {
-          data: res.data,
-          error: null,
-        }
+        return res.data
       }
-      if (!method.config.meta?.unErrMsg) {
-        window.$message?.error(res.message)
+
+      const errorMessage = res.message || 'Request failed'
+      if (!meta?.unErrMsg) {
+        window.$message?.error(errorMessage)
       }
-      return {
-        data: null,
-        error: res.message,
-      }
+      throw new Error(errorMessage)
     },
     onError(error, method) {
-      if (method.config.meta?.unErrMsg) {
-        return
+      const meta = method.config.meta as Api.RequestConfig | undefined
+      if (!meta?.unErrMsg) {
+        window.$message?.error(error.message)
       }
-      window.$message?.error(error.message)
+      throw error
     },
   },
   beforeRequest(method) {
-    method.config.headers.Authorization = `Bearer ${getToken()}`
+    const token = getToken()
+    if (token) {
+      method.config.headers.Authorization = `Bearer ${token}`
+    }
   },
 })

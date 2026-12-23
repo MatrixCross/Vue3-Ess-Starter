@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vue-tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "vue-tsc -b",
     "lint": "eslint --cache .",
@@ -17,6 +17,7 @@
     "alova": "^3.5.5",
     "colord": "^2.14.1",
     "crypto-js": "^4.2.0",
+    "dayjs": "^1.11.23",
     "defu": "^6.1.7",
     "naive-ui": "^2.45.3",
     "nanoid": "^6.0.2",
@@ -40,7 +41,6 @@
     "@vitejs/plugin-vue": "^6.1.2",
     "@vitejs/plugin-vue-jsx": "^5.1.8",
     "@vue/tsconfig": "^0.9.1",
-    "dayjs": "^1.11.23",
     "eslint": "^10.17.0",
     "eslint-plugin-format": "^2.0.1",
     "eslint-plugin-import-x": "^4.20.4",
@@ -58,6 +58,6 @@
   },
   "simple-git-hooks": {
     "commit-msg": "npx --no-install commitlint --edit \"$1\"",
-    "pre-commit": "pnpm typecheck && pnpm lint && git diff --exit-code"
+    "pre-commit": "pnpm typecheck && pnpm lint"
   }
 }

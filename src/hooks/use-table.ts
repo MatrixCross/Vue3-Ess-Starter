@@ -62,7 +62,7 @@ export interface UseTableOptions<ResponseData, ApiData, Column, Pagination exten
   immediate?: boolean
 }
 
-export default function useTable<ResponseData, ApiData, Column, Pagination extends boolean>(
+export function useTable<ResponseData, ApiData, Column, Pagination extends boolean>(
   options: UseTableOptions<ResponseData, ApiData, Column, Pagination>,
 ) {
   const { loading, startLoading, endLoading } = useLoading()

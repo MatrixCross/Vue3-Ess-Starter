@@ -15,24 +15,24 @@ const techStack = ref([
     category: '核心框架',
     items: [
       { name: 'Vue', desc: '渐进式 JavaScript 框架', version: '3.6' },
-      { name: 'Vite', desc: '极速的前端构建工具', version: '8' },
-      { name: 'TypeScript', desc: '静态类型检查', version: '5.9' },
+      { name: 'Vite', desc: '极速的前端构建工具', version: '8.4' },
+      { name: 'TypeScript', desc: '静态类型检查', version: '6.x' },
     ],
   },
   {
     category: '路由与状态管理',
     items: [
-      { name: 'Vue Router', desc: 'Vue 官方路由', version: '5.0' },
-      { name: 'Pinia', desc: '新一代 Vue 状态管理', version: '3.0' },
+      { name: 'Vue Router', desc: 'Vue 官方路由（内置类型化文件路由）', version: '5.7' },
+      { name: 'Pinia', desc: '新一代 Vue 状态管理', version: '4.1' },
       { name: 'pinia-plugin-persistedstate', desc: 'Pinia 状态持久化插件', version: '4.7' },
     ],
   },
   {
     category: 'UI 与样式设计',
     items: [
-      { name: 'Naive UI', desc: '尤雨溪推荐的 Vue 3 组件库', version: '2.43' },
-      { name: 'UnoCSS', desc: '高性能的即时原子化 CSS 引擎', version: '66.6' },
-      { name: 'SCSS', desc: '更快速的 Sass 编译支持', version: '1.97' },
+      { name: 'Naive UI', desc: '尤雨溪推荐的 Vue 3 组件库', version: '2.45' },
+      { name: 'UnoCSS', desc: '高性能的即时原子化 CSS 引擎', version: '66.14' },
+      { name: 'SCSS', desc: '更快速的 Sass 编译支持', version: '1.x' },
     ],
   },
   {
@@ -44,11 +44,11 @@ const techStack = ref([
   {
     category: '实用工具库',
     items: [
-      { name: '@vueuse/core', desc: '强大的 Vue 组合式 API 工具集合', version: '14.2' },
-      { name: 'Vue I18n', desc: '国际化支持', version: '11.2' },
+      { name: '@vueuse/core', desc: '强大的 Vue 组合式 API 工具集合', version: '15.1' },
+      { name: 'Vue I18n', desc: '国际化支持', version: '11.5' },
       { name: 'Day.js', desc: '轻量级日期时间处理库', version: '1.11' },
       { name: 'Defu', desc: '配置深度合并工具', version: '6.1' },
-      { name: 'Colord', desc: '极致轻量的高性能颜色操作与转换库', version: '2.9' },
+      { name: 'Colord', desc: '极致轻量的高性能颜色操作与转换库', version: '2.14' },
       { name: 'Crypto-js', desc: '常用加密算法工具', version: '4.2' },
       { name: 'NProgress', desc: '顶部加载进度条', version: '0.2' },
     ],
@@ -56,10 +56,10 @@ const techStack = ref([
   {
     category: '工程化与代码规范',
     items: [
-      { name: 'ESLint', desc: '统一的代码风格格式化', version: '10.0' },
-      { name: 'Git Hooks', desc: '基于 simple-git-hooks 实现轻量级 Git 钩子', version: '2.13' },
-      { name: 'Commitlint', desc: '遵循 Conventional Commits（约定式提交）规范', version: '20.4' },
-      { name: '自动导入', desc: '配合 unplugin-vue-components 实现组件和 API 的自动按需引入', version: '31.0' },
+      { name: 'ESLint', desc: '统一的代码风格格式化', version: '10.17' },
+      { name: 'Git Hooks', desc: '基于 simple-git-hooks 实现轻量级 Git 钩子', version: '2.14' },
+      { name: 'Commitlint', desc: '遵循 Conventional Commits（约定式提交）规范', version: '21.3' },
+      { name: '自动导入', desc: '配合 unplugin-vue-components 实现组件的自动按需引入', version: '32.1' },
     ],
   },
 ])
@@ -77,10 +77,10 @@ const features = ref([
 <template>
   <div class="mx-auto max-w-5xl p-6">
     <div class="mb-12 text-center">
-      <h1 class="text-5xl mb-4 from-green-500 to-green-400 bg-gradient-to-r bg-clip-text text-transparent font-bold">
+      <h1 class="mb-4 from-green-500 to-green-400 bg-gradient-to-r bg-clip-text text-5xl text-transparent font-bold">
         🚀 Vue3-ESS-Starter
       </h1>
-      <p class="text-2xl mb-4 text-gray-500">
+      <p class="mb-4 text-2xl text-gray-500">
         现代化的 Vue 3 核心启动模板
       </p>
       <p class="mx-auto max-w-2xl text-base text-gray-600 leading-relaxed">
@@ -90,7 +90,7 @@ const features = ref([
     </div>
 
     <div class="mb-12">
-      <h2 class="text-3xl mb-6 border-b-2 border-gray-100 pb-2 font-bold">
+      <h2 class="mb-6 border-b-2 border-gray-100 pb-2 text-3xl font-bold">
         ✨ 项目特点
       </h2>
       <n-grid :cols="3" :x-gap="16" :y-gap="16">
@@ -104,7 +104,7 @@ const features = ref([
     </div>
 
     <div class="mb-12">
-      <h2 class="text-3xl mb-6 border-b-2 border-gray-100 pb-2 font-bold">
+      <h2 class="mb-6 border-b-2 border-gray-100 pb-2 text-3xl font-bold">
         🔧 技术栈
       </h2>
       <n-tabs type="line" animated>
@@ -131,34 +131,34 @@ const features = ref([
     </div>
 
     <div class="mb-12">
-      <h2 class="text-3xl mb-6 border-b-2 border-gray-100 pb-2 font-bold">
+      <h2 class="mb-6 border-b-2 border-gray-100 pb-2 text-3xl font-bold">
         📦 快速开始
       </h2>
       <n-card>
         <h3 class="mb-2 mt-6 first:mt-0">
           1. 环境准备
         </h3>
-        <p>推荐 Bun 版本 >= 1.3</p>
+        <p>推荐 Node.js >= 20，包管理器使用 pnpm</p>
 
         <h3 class="mb-2 mt-6">
           2. 安装依赖
         </h3>
-        <n-code language="bash" code="bun install" />
+        <n-code language="bash" code="pnpm install" />
 
         <h3 class="mb-2 mt-6">
           3. 初始化 Git Hooks
         </h3>
-        <n-code language="bash" code="bun prepare" />
+        <n-code language="bash" code="pnpm prepare" />
 
         <h3 class="mb-2 mt-6">
           4. 启动开发服务器
         </h3>
-        <n-code language="bash" code="bun dev" />
+        <n-code language="bash" code="pnpm dev" />
       </n-card>
     </div>
 
     <div class="mb-12">
-      <h2 class="text-3xl mb-6 border-b-2 border-gray-100 pb-2 font-bold">
+      <h2 class="mb-6 border-b-2 border-gray-100 pb-2 text-3xl font-bold">
         📜 脚本命令
       </h2>
       <n-data-table
@@ -167,12 +167,13 @@ const features = ref([
           { title: '描述', key: 'description' },
         ]"
         :data="[
-          { command: 'bun dev', description: '启动 Vite 开发服务器' },
-          { command: 'bun build', description: '生产环境构建（包含 vue-tsc 严格类型检查）' },
-          { command: 'bun preview', description: '在本地预览生产环境的构建产物' },
-          { command: 'bun typecheck', description: '仅执行 TypeScript 类型检查，不生成编译文件' },
-          { command: 'bun lint', description: '运行 ESLint 检查并自动修复代码格式问题' },
-          { command: 'bun prepare', description: '安装 Git 钩子配置（通常无需手动运行）' },
+          { command: 'pnpm dev', description: '启动 Vite 开发服务器' },
+          { command: 'pnpm build', description: '生产环境构建（包含 vue-tsc 严格类型检查）' },
+          { command: 'pnpm preview', description: '在本地预览生产环境的构建产物' },
+          { command: 'pnpm typecheck', description: '仅执行 TypeScript 类型检查，不生成编译文件' },
+          { command: 'pnpm lint', description: '运行 ESLint 检查代码规范' },
+          { command: 'pnpm lint:fix', description: '运行 ESLint 检查并自动修复代码格式问题' },
+          { command: 'pnpm prepare', description: '安装 Git 钩子配置（通常无需手动运行）' },
         ]"
         :pagination="false"
       />

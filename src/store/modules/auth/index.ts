@@ -1,16 +1,20 @@
 import { computed, reactive, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
 import { defineStore } from 'pinia'
 import { useLoading } from '@/hooks'
 import { localStg } from '@/utils/storage'
 import { SetupStoreId } from '@/const'
 import { $t } from '@/locales'
+import { router } from '@/router'
 import { clearAuthStorage, getToken } from './shared'
 
+function resolveRedirectPath(redirect: unknown) {
+  if (typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')) {
+    return redirect
+  }
+  return '/home'
+}
+
 export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
-  const route = useRoute()
-  const router = useRouter()
-  const authStore = useAuthStore()
   const { loading: loginLoading, startLoading, endLoading } = useLoading()
 
   const token = ref(getToken())
@@ -26,10 +30,11 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
   /** Reset auth store */
   async function resetStore() {
     clearAuthStorage()
+    token.value = ''
+    userInfo.userId = ''
+    userInfo.username = ''
 
-    authStore.$reset()
-
-    if (!route.meta.constant) {
+    if (!router.currentRoute.value.meta.unAuth) {
       await router.push('/login')
     }
   }
@@ -44,31 +49,34 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
   async function login(username: string, password: string, redirect = true) {
     startLoading()
 
-    // mock login
-    const token = await new Promise<Api.User.LoginToken>(res => setTimeout(res, 1000, {
-      token: `${username}-${password}`,
-    }))
-    const error = false
+    try {
+      // mock login
+      const loginToken = await new Promise<Api.User.LoginToken>(res => setTimeout(res, 1000, {
+        token: `${username}-${password}`,
+      }))
 
-    if (!error) {
-      const pass = await loginByToken(token)
+      const pass = await loginByToken(loginToken)
 
       if (pass) {
-        if (redirect) {
-          await router.push((route.query?.redirect || '/home') as string)
-        }
-        await router.push('/home')
+        const targetPath = redirect
+          ? resolveRedirectPath(router.currentRoute.value.query?.redirect)
+          : '/home'
+
+        await router.push(targetPath)
+
+        window.$notification?.success({
+          title: $t('page.login.loginSuccess'),
+          content: $t('page.login.welcomeBack', { username: userInfo.username }),
+          duration: 4500,
+        })
+      }
+      else {
+        await resetStore()
       }
     }
-    else {
-      await resetStore()
+    finally {
+      endLoading()
     }
-    window.$notification?.success({
-      title: $t('page.login.loginSuccess'),
-      content: $t('page.login.welcomeBack', { userName: userInfo.username }),
-      duration: 4500,
-    })
-    endLoading()
   }
 
   async function loginByToken(loginToken: Api.User.LoginToken) {
@@ -88,26 +96,26 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
   }
 
   async function getUserInfo() {
+    const currentToken = getToken()
+    if (!currentToken) {
+      return false
+    }
+
     // mock user info
     const info = await new Promise<Api.User.UserInfo>(
       res => setTimeout(
         () => res({
           userId: '123',
-          username: localStg.get('token')!.split('-')[0]!,
+          username: currentToken.split('-')[0] || '',
         }),
         1000,
       ),
     )
-    const error = false
 
-    if (!error) {
-      // update store
-      Object.assign(userInfo, info)
+    // update store
+    Object.assign(userInfo, info)
 
-      return true
-    }
-
-    return false
+    return true
   }
 
   async function initUserInfo() {
@@ -117,7 +125,7 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
       const pass = await getUserInfo()
 
       if (!pass) {
-        resetStore()
+        await resetStore()
       }
     }
   }
@@ -132,5 +140,7 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
     initUserInfo,
   }
 }, {
-  persist: true,
+  persist: {
+    pick: ['userInfo'],
+  },
 })

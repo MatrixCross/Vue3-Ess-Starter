@@ -16,13 +16,12 @@ import layouts from 'vite-plugin-vue-layouts-next'
 import { NaiveUiResolver } from 'unplugin-vue-components/resolvers'
 import { FileSystemIconLoader } from 'unplugin-icons/loaders'
 import { setupHtmlPlugin } from './build/html.ts'
-import { ICONS_ASSETS } from './src/const/index.ts'
+import { ICONS_ASSETS, normalizeSvgIcon } from './src/const/index.ts'
 
 dayjs.extend(utc)
 dayjs.extend(timezone)
 
 const buildTime = dayjs.tz(Date.now(), 'Asia/Shanghai').format('YYYY-MM-DD HH:mm:ss')
-const svgReplaceReg = /^<svg\s/
 
 // https://vite.dev/config/
 export default defineConfig((configEnv) => {
@@ -58,8 +57,7 @@ export default defineConfig((configEnv) => {
       unocss(),
       icons({
         customCollections: {
-          local: FileSystemIconLoader(ICONS_ASSETS, svg =>
-            svg.replace(svgReplaceReg, '<svg width="1em" height="1em" ')),
+          local: FileSystemIconLoader(ICONS_ASSETS, normalizeSvgIcon),
         },
       }),
       components({

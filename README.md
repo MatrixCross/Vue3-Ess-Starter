@@ -51,14 +51,12 @@
 
 ### 1. 环境准备
 
-- 推荐 Bun 版本 >= **1.3**
-- 本项目默认推荐使用 [bun](https://bun.sh/) 作为包管理器 (在 Git Hooks 中已固定使用 bun)。
+- 推荐 Node.js >= **20**，包管理器使用 [pnpm](https://pnpm.io/)（Git Hooks 中已固定使用 `pnpm`）。
 
 ### 2. 安装依赖
 
 ```bash
-# 推荐使用 bun 安装
-bun install
+pnpm install
 ```
 
 ### 3. 初始化 Git Hooks
@@ -66,27 +64,28 @@ bun install
 项目使用了 `simple-git-hooks`，在安装依赖后通常会自动触发 `prepare` 脚本。如果没有，请手动执行：
 
 ```bash
-bun prepare
+pnpm prepare
 ```
 
 ### 4. 启动开发服务器
 
 ```bash
-bun dev
+pnpm dev
 ```
 
 ---
 
 ## 📜 脚本命令说明
 
-| 命令            | 描述                                        |
-| --------------- | ------------------------------------------- |
-| `bun dev`       | 启动 Vite 开发服务器                        |
-| `bun build`     | 生产环境构建（包含 `vue-tsc` 严格类型检查） |
-| `bun preview`   | 在本地预览生产环境的构建产物                |
-| `bun typecheck` | 仅执行 TypeScript 类型检查，不生成编译文件  |
-| `bun lint`      | 运行 ESLint 检查并自动修复代码格式问题      |
-| `bun prepare`   | 安装 Git 钩子配置（通常无需手动运行）       |
+| 命令             | 描述                                        |
+| ---------------- | ------------------------------------------- |
+| `pnpm dev`       | 启动 Vite 开发服务器                        |
+| `pnpm build`     | 生产环境构建（包含 `vue-tsc` 严格类型检查） |
+| `pnpm preview`   | 在本地预览生产环境的构建产物                |
+| `pnpm typecheck` | 仅执行 TypeScript 类型检查，不生成编译文件  |
+| `pnpm lint`      | 运行 ESLint 检查代码规范                    |
+| `pnpm lint:fix`  | 运行 ESLint 检查并自动修复代码格式问题      |
+| `pnpm prepare`   | 安装 Git 钩子配置（通常无需手动运行）       |
 
 ---
 
@@ -94,7 +93,7 @@ bun dev
 
 本项目已配置严格的 Git 工作流：
 
-1. **Pre-commit**: 提交代码前会自动触发 `bun typecheck` 和 `bun lint`，并检查是否有未修复的变更（`git diff --exit-code`）。只有类型与格式检查全通过，才能成功 commit。
+1. **Pre-commit**: 提交代码前会自动触发 `pnpm typecheck` 和 `pnpm lint`。只有类型与代码规范检查全部通过，才能成功 commit。
 2. **Commit-msg**: 采用 Angular 规范（Conventional Commits），提交信息必须符合如下格式：
 
 ```text

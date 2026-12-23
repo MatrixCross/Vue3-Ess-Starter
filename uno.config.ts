@@ -8,9 +8,7 @@ import {
   transformerVariantGroup,
 } from 'unocss'
 import { themeVars } from './src/theme/vars'
-import { ICONS_ASSETS } from './src/const'
-
-const svgReplaceReg = /^<svg\s/
+import { ICONS_ASSETS, normalizeSvgIcon } from './src/const'
 
 export default defineConfig({
   shortcuts: {
@@ -23,13 +21,12 @@ export default defineConfig({
     'flex-y-center': 'flex flex-col items-center',
     'wh-full': 'w-full h-full',
     'absolute-lt': 'absolute left-0 top-0',
-    'absolute-rt': 'absolute right-0 top-0 ',
+    'absolute-rt': 'absolute right-0 top-0',
     'absolute-full': 'absolute right-0 top-0 left-0 bottom-0',
     'fixed-lt': 'fixed left-0 top-0',
-    'fixed-rt': 'fixed right-0 top-0 ',
+    'fixed-rt': 'fixed right-0 top-0',
     'fixed-full': 'fixed right-0 top-0 left-0 bottom-0',
     'fixed-center': 'fixed left-0 top-0 wh-full flex-center',
-    'nprogress-primary': 'important-bg-primary',
   },
   theme: {
     ...themeVars,
@@ -39,34 +36,19 @@ export default defineConfig({
       'icon': '1.125rem',
       'icon-large': '1.5rem',
       'icon-xl': '2rem',
+      'title-base': '24px',
+      'title-large': '30px',
     },
-  },
-  extendTheme: (theme) => {
-    return {
-      ...theme,
-      fontSize: {
-        'extra-small': 'var(--el-font-size-extra-small)',
-        'small': 'var(--el-font-size-small)',
-        'base': 'var(--el-font-size-base)',
-        'medium': 'var(--el-font-size-medium)',
-        'large': 'var(--el-font-size-large)',
-        'extra-large': 'var(--el-font-size-extra-large)',
-        'title-base': '24px',
-        'title-large': '30px',
-      },
-    }
   },
   presets: [
     presetWind3(),
     presetIcons({
-      autoInstall: true,
       scale: 1,
       extraProperties: {
         display: 'inline-block',
       },
       collections: {
-        local: FileSystemIconLoader(ICONS_ASSETS, svg =>
-          svg.replace(svgReplaceReg, '<svg width="1em" height="1em" ')),
+        local: FileSystemIconLoader(ICONS_ASSETS, normalizeSvgIcon),
       },
       warn: true,
       unit: 'em',
@@ -77,5 +59,4 @@ export default defineConfig({
     transformerDirectives(),
     transformerVariantGroup(),
   ],
-  safelist: ['nprogress-primary'],
 })

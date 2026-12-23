@@ -1,6 +1,6 @@
 import antfu from '@antfu/eslint-config'
 import { importX } from 'eslint-plugin-import-x'
-import sonarjs from 'eslint-plugin-sonarjs'
+import { configs as sonarjsConfigs } from 'eslint-plugin-sonarjs'
 
 export default antfu({
   type: 'app',
@@ -61,7 +61,7 @@ export default antfu({
       },
     ],
   },
-}, sonarjs.configs.recommended, {
+}, sonarjsConfigs.recommended, {
   rules: {
     'sonarjs/todo-tag': 'warn',
   },

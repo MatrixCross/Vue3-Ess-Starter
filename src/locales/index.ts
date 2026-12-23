@@ -2,9 +2,9 @@ import { createI18n } from 'vue-i18n'
 import messages from './locale'
 import type { App } from 'vue'
 
-const i18n = createI18n<[I18n.Schema]>({
+const i18n = createI18n<[I18n.Schema], I18n.LangType, false>({
   locale: 'zh-CN',
-  fallbackLocale: 'en',
+  fallbackLocale: 'en-US',
   messages,
   legacy: false,
 })
@@ -21,6 +21,5 @@ export function setupI18n(app: App) {
 export const $t = i18n.global.t as I18n.$T
 
 export function setLocale(locale: I18n.LangType) {
-  // @ts-ignore @todo: fix type
   i18n.global.locale.value = locale
 }

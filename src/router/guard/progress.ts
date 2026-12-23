@@ -1,10 +1,13 @@
 import type { Router } from 'vue-router'
 
 export function createProgressGuard(router: Router) {
-  router.beforeEach((_to) => {
+  router.beforeEach(() => {
     window.NProgress?.start?.()
   })
-  router.afterEach((_to) => {
+  router.afterEach(() => {
+    window.NProgress?.done?.()
+  })
+  router.onError(() => {
     window.NProgress?.done?.()
   })
 }

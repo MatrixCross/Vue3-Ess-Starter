@@ -1,15 +1,23 @@
-import { useTitle } from '@vueuse/core'
 import { $t } from '@/locales'
-import type { Router } from 'vue-router'
+import type { RouteMeta, Router } from 'vue-router'
+
+export function updateDocumentTitle(meta?: Partial<RouteMeta>) {
+  if (!meta) {
+    return
+  }
+
+  const { i18nKey, title } = meta
+  const documentTitle = i18nKey
+    ? $t(i18nKey)
+    : title
+
+  if (documentTitle) {
+    document.title = documentTitle
+  }
+}
 
 export function createDocumentTitleGuard(router: Router) {
   router.afterEach((to) => {
-    const { i18nKey, title } = to.meta
-
-    const documentTitle = i18nKey
-      ? $t(i18nKey)
-      : title
-
-    useTitle(documentTitle)
+    updateDocumentTitle(to.meta)
   })
 }

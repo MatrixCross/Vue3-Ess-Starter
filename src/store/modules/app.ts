@@ -1,10 +1,10 @@
 import { defineStore } from 'pinia'
 import { ref, watch } from 'vue'
-import { useTitle } from '@vueuse/core'
 import { SetupStoreId } from '@/const'
-import { $t, setLocale } from '@/locales'
+import { setLocale } from '@/locales'
 import { setDayjsLocale } from '@/locales/dayjs'
 import { router } from '@/router'
+import { updateDocumentTitle } from '@/router/guard/title'
 
 export const useAppStore = defineStore(SetupStoreId.App, () => {
   const locale = ref<I18n.LangType>('zh-CN')
@@ -18,26 +18,20 @@ export const useAppStore = defineStore(SetupStoreId.App, () => {
       key: 'en-US',
     },
   ]
+
   function changeLocale(lang: I18n.LangType) {
     locale.value = lang
-    setLocale(lang)
-  }
-  /** Update document title by locale */
-  function updateDocumentTitleByLocale() {
-    const { i18nKey, title } = router.currentRoute.value.meta
-
-    const documentTitle = i18nKey
-      ? $t(i18nKey)
-      : title
-
-    useTitle(documentTitle)
   }
 
-  watch(locale, () => {
-    setLocale(locale.value)
-    updateDocumentTitleByLocale()
-    setDayjsLocale(locale.value)
-  })
+  watch(
+    locale,
+    (lang) => {
+      setLocale(lang)
+      setDayjsLocale(lang)
+      updateDocumentTitle(router.currentRoute.value.meta)
+    },
+    { immediate: true },
+  )
 
   return {
     locale,

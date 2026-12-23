@@ -1,9 +1,7 @@
 <script setup lang="ts">
-import { useRoute } from 'vue-router'
 import { useAppStore, useAuthStore, useThemeStore } from '@/store/modules'
 import { $t } from '@/locales'
 
-const route = useRoute()
 const appStore = useAppStore()
 const authStore = useAuthStore()
 const themeStore = useThemeStore()
@@ -18,14 +16,14 @@ function handleLogout() {
 </script>
 
 <template>
-  <div v-if="route.name !== 'login'" class="wh-full flex flex-col from-layout to-layout/90 bg-gradient-to-br transition-all duration-500">
+  <div class="wh-full flex flex-col from-layout to-layout/90 bg-gradient-to-br transition-all duration-500">
     <!-- Header -->
     <header class="h-14 flex justify-between bg-container/95 px-6 shadow-lg backdrop-blur-md transition-all duration-300">
       <div class="flex items-center space-x-3">
         <div class="h-8 w-8 flex items-center justify-center rounded-lg from-primary to-primary/70 bg-gradient-to-br shadow-md">
           <div class="i-carbon-application text-white" />
         </div>
-        <h1 class="text-2xl from-primary to-primary/70 bg-gradient-to-r bg-clip-text text-transparent font-bold">
+        <h1 class="from-primary to-primary/70 bg-gradient-to-r bg-clip-text text-2xl text-transparent font-bold">
           {{ $t('system.title') }}
         </h1>
       </div>
@@ -67,9 +65,6 @@ function handleLogout() {
       </div>
     </main>
   </div>
-  <template v-else>
-    <router-view />
-  </template>
 </template>
 
 <style scoped></style>

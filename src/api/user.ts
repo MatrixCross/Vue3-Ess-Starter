@@ -7,7 +7,7 @@ import { request } from './request'
  * @param password Password
  */
 export function fetchLogin(username: string, password: string) {
-  return request.Post<Api.CommonResponse<Api.User.LoginToken>>('/auth/login', {
+  return request.Post<Api.User.LoginToken>('/auth/login', {
     username,
     password,
   })
@@ -15,5 +15,5 @@ export function fetchLogin(username: string, password: string) {
 
 /** Get user info */
 export function fetchGetUserInfo() {
-  return request.Get<Api.CommonResponse<Api.User.UserInfo>>('/auth/getUserInfo')
+  return request.Get<Api.User.UserInfo>('/auth/getUserInfo')
 }

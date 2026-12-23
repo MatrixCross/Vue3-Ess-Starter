@@ -131,13 +131,16 @@ export function addThemeVarsToGlobal(tokens: App.Theme.BaseToken, darkTokens: Ap
 
   const styleId = 'theme-vars'
 
-  const style = document.querySelector(`#${styleId}`) || document.createElement('style')
+  const existingStyle = document.querySelector(`#${styleId}`)
+  const style = existingStyle || document.createElement('style')
 
   style.id = styleId
 
   style.textContent = css + darkCss
 
-  document.head.appendChild(style)
+  if (!existingStyle) {
+    document.head.appendChild(style)
+  }
 }
 
 /**
@@ -198,7 +201,7 @@ function getNaiveThemeColors(colors: App.Theme.ThemeColor, recommended = false) 
     },
     {
       scene: 'Hover',
-      handler: color => getPaletteColorByNumber(color, 500, recommended),
+      handler: color => getPaletteColorByNumber(color, 400, recommended),
     },
     {
       scene: 'Pressed',

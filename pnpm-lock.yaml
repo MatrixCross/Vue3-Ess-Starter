@@ -23,6 +23,9 @@ importers:
       crypto-js:
         specifier: ^4.2.0
         version: 4.2.0
+      dayjs:
+        specifier: ^1.11.23
+        version: 1.11.23
       defu:
         specifier: ^6.1.7
         version: 6.1.7
@@ -87,9 +90,6 @@ importers:
       '@vue/tsconfig':
         specifier: ^0.9.1
         version: 0.9.1(typescript@6.0.3)(vue@3.6.0-rc.20(typescript@6.0.3))
-      dayjs:
-        specifier: ^1.11.23
-        version: 1.11.23
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)

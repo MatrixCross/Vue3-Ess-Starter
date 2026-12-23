@@ -22,7 +22,7 @@ export const useThemeStore = defineStore(SetupStoreId.Theme, () => {
   const authStore = useAuthStore()
 
   /** Theme settings */
-  const settings: Ref<App.Theme.ThemeSetting> = ref(themeSettings)
+  const settings: Ref<App.Theme.ThemeSetting> = ref(structuredClone(themeSettings))
 
   /** Optional NaiveUI theme overrides from preset */
   const naiveThemeOverrides: Ref<App.Theme.NaiveUIThemeOverride | undefined> = ref(undefined)
@@ -66,11 +66,10 @@ export const useThemeStore = defineStore(SetupStoreId.Theme, () => {
   const settingsJson = computed(() => JSON.stringify(settings.value))
 
   /** Watermark time date formatter */
-  const formattedWatermarkTime = computed(() => {
-    const { watermark } = settings.value
-    const date = useDateFormat(watermarkTime, watermark.timeFormat)
-    return date.value
-  })
+  const formattedWatermarkTime = useDateFormat(
+    watermarkTime,
+    () => settings.value.watermark.timeFormat,
+  )
 
   /** Watermark content */
   const watermarkContent = computed(() => {

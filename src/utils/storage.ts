@@ -24,23 +24,28 @@ export function createStorage<T extends object>(type: StorageType, storagePrefix
      * @param key Session key
      */
     get<K extends keyof T>(key: K): T[K] | null {
-      const json = stg.getItem(`${storagePrefix}${key as string}`)
-      if (json) {
-        let storageData: T[K] | null = null
-
-        try {
-          storageData = JSON.parse(json)
-        }
-        catch {
-        }
-
-        // storageData may be `false` if it is boolean type
-        if (storageData !== null) {
-          return storageData as T[K]
-        }
+      const storageKey = `${storagePrefix}${key as string}`
+      const json = stg.getItem(storageKey)
+      if (json === null) {
+        return null
       }
 
-      stg.removeItem(`${storagePrefix}${key as string}`)
+      let storageData: T[K] | null = null
+
+      try {
+        storageData = JSON.parse(json)
+      }
+      catch {
+        stg.removeItem(storageKey)
+        return null
+      }
+
+      // storageData may be `false` if it is boolean type
+      if (storageData !== null) {
+        return storageData as T[K]
+      }
+
+      stg.removeItem(storageKey)
 
       return null
     },
@@ -48,7 +53,19 @@ export function createStorage<T extends object>(type: StorageType, storagePrefix
       stg.removeItem(`${storagePrefix}${key as string}`)
     },
     clear() {
-      stg.clear()
+      if (!storagePrefix) {
+        stg.clear()
+        return
+      }
+
+      const keysToRemove: string[] = []
+      for (let i = 0; i < stg.length; i++) {
+        const key = stg.key(i)
+        if (key?.startsWith(storagePrefix)) {
+          keysToRemove.push(key)
+        }
+      }
+      keysToRemove.forEach(key => stg.removeItem(key))
     },
   }
 }
